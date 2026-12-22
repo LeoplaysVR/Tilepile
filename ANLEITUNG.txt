@@ -1,0 +1,77 @@
+TILEPILE ALS ANDROID-APP ÜBER GITHUB
+====================================
+
+Du brauchst nur einen Browser am PC. GitHub baut die APK für dich, kostenlos.
+
+
+1. GITHUB-KONTO
+---------------
+Falls du noch keins hast: https://github.com/signup  (E-Mail bestätigen)
+
+
+2. NEUES REPOSITORY ANLEGEN
+---------------------------
+1. Oben rechts auf das "+" klicken, dann "New repository".
+2. Name: tilepile  (oder ein anderer Name)
+3. "Public" auswählen. Nur dann können andere die APK ohne Konto herunterladen.
+4. Keinen Haken bei "Add a README" setzen.
+5. "Create repository" klicken.
+
+
+3. DATEIEN HOCHLADEN
+--------------------
+1. Auf der neuen, leeren Seite auf den Link "uploading an existing file" klicken.
+2. Die ZIP "Tilepile-Android.zip" auf dem PC entpacken.
+3. Den entpackten Ordner "Tilepile-Android" öffnen, darin ALLES markieren (Strg+A),
+   also auch den Ordner ".github", und in das Browserfenster ziehen.
+4. Warten, bis alle Dateien in der Liste stehen (etwa 30 Stück).
+5. Unten auf "Commit changes" klicken.
+
+Wichtig: Danach muss im Repository ein Ordner ".github" zu sehen sein.
+Fehlt er, siehe "WENN DER ORDNER .github FEHLT" ganz unten.
+
+
+4. WARTEN, BIS DIE APK FERTIG IST
+---------------------------------
+1. Oben auf den Reiter "Actions" klicken.
+2. Dort läuft "Android-APK bauen". Das dauert etwa 3 bis 6 Minuten.
+3. Wird der Punkt grün, ist die App fertig. Ein rotes X bedeutet einen Fehler:
+   dann draufklicken, den roten Schritt öffnen und mir davon einen Screenshot schicken.
+
+
+5. APK HERUNTERLADEN UND INSTALLIEREN
+-------------------------------------
+1. Auf der Startseite des Repositorys rechts auf "Releases" klicken.
+2. Beim obersten Eintrag unter "Assets" auf "Tilepile.apk" tippen.
+   Am einfachsten direkt auf dem Handy, dann landet sie gleich dort.
+3. Die heruntergeladene Datei antippen. Android fragt einmal, ob der Browser
+   Apps installieren darf: erlauben, zurück, "Installieren".
+4. Tilepile liegt jetzt auf dem Startbildschirm.
+
+Diesen Link kannst du an Freunde schicken, er zeigt immer auf die neueste Version
+(DEINNAME und tilepile durch deine Angaben ersetzen):
+   https://github.com/DEINNAME/tilepile/releases/latest/download/Tilepile.apk
+
+
+6. SPÄTER EINE NEUE SPIELVERSION
+--------------------------------
+1. Im Repository in den Ordner app/src/main/assets gehen.
+2. "Add file" -> "Upload files" und die neue index.html hineinziehen.
+3. "Commit changes". GitHub baut von selbst eine neue APK (Schritt 4).
+4. Die neue APK einfach über die alte installieren. Spielstand und Erfolge bleiben.
+
+
+7. ONLINE SPIELEN IN DER APP
+----------------------------
+Wie in der EXE: "Online spielen" öffnen und einmal deine Server-Adresse eintragen,
+zum Beispiel https://tablebahn.deinname.workers.dev
+
+
+WENN DER ORDNER .github FEHLT
+-----------------------------
+Manche Browser lassen Ordner mit Punkt am Anfang weg. Dann so:
+1. Im Repository "Add file" -> "Create new file".
+2. Als Dateinamen genau eintippen:  .github/workflows/build.yml
+3. Den Inhalt der Datei ".github/workflows/build.yml" aus der ZIP
+   (mit dem Editor öffnen) komplett hineinkopieren.
+4. "Commit changes". Danach geht es bei Schritt 4 weiter.

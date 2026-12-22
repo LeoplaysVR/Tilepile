@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Jeder Durchlauf auf GitHub bekommt eine höhere Nummer, damit sich neue APKs über alte installieren lassen.
+def buildNr = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'de.tilepile.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "de.tilepile.app"
+        minSdk 24
+        targetSdk 34
+        versionCode buildNr
+        versionName "8.3." + buildNr
+    }
+
+    signingConfigs {
+        release {
+            // Eigener Schlüssel für Tilepile, liegt im Ordner app. Immer derselbe, damit Updates klappen.
+            storeFile file('tilepile.keystore')
+            storePassword 'tilepile'
+            keyAlias 'tilepile'
+            keyPassword 'tilepile'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
