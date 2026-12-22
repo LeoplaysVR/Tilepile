@@ -1,0 +1,47 @@
+name: Android-APK bauen
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v5
+
+      - name: Java 17 einrichten
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: APK bauen
+        run: |
+          # Das Android-SDK ist auf den GitHub-Rechnern schon installiert
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "Android-SDK: $SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          # Gradle 8.7 direkt von gradle.org holen
+          curl -sSfL -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          if [ ! -f settings.gradle ] && [ -f Tilepile-Android/settings.gradle ]; then cd Tilepile-Android; fi
+          if [ -n "$SDK" ]; then echo "sdk.dir=$SDK" > local.properties; fi
+          "$RUNNER_TEMP/gradle-8.7/bin/gradle" --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Tilepile.apk"
+
+      - name: Als Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="${{ github.run_number }}"
+          gh release create "build-$N" Tilepile.apk \
+            --repo "${{ github.repository }}" \
+            --title "Tilepile 8.3 (Build $N)" \
+            --latest \
+            --notes "Tilepile für Android-Handys und -Tablets. Unten bei Assets auf Tilepile.apk tippen, herunterladen und öffnen. Beim ersten Mal fragt Android, ob Apps aus dieser Quelle installiert werden dürfen."
